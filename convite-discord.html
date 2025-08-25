@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convite - TH XITERS #5K</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Whitney', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: #36393f;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #2f3136;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 480px;
+            overflow: hidden;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: #5865f2;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .server-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 24px;
+            background: #40444b;
+            padding: 16px;
+            border-radius: 8px;
+        }
+
+        .server-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 16px;
+            overflow: hidden;
+        }
+
+        .server-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .server-details h2 {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .member-count {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            color: #b9bbbe;
+        }
+
+        .online-dot {
+            width: 8px;
+            height: 8px;
+            background: #3ba55d;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+
+        .offline-dot {
+            width: 8px;
+            height: 8px;
+            background: #747f8d;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+
+        .inviter {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .inviter-avatar {
+            width: 24px;
+            height: 24px;
+            background: #5865f2;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .inviter span {
+            font-size: 14px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: #5865f2;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            background: #4752c4;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-loading {
+            background: #4752c4;
+        }
+
+        .btn-loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            margin: -10px 0 0 -10px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #40444b;
+            font-size: 14px;
+            color: #b9bbbe;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Você foi convidado(a) para entrar</h1>
+            <p>em um servidor</p>
+        </div>
+
+        <div class="content">
+            <div class="inviter">
+                <div class="inviter-avatar"></div>
+                <span>imkaisure01 está te convidando para entrar no grupo.</span>
+            </div>
+
+            <div class="server-info">
+                <div class="server-icon">
+                    <img src="https://i.ibb.co/gZ0qCm1V/images-4.jpg" alt="TH XITERS">
+                </div>
+                <div class="server-details">
+                    <h2>TH XITERS #5K</h2>
+                    <div class="member-count">
+                        <div class="online-dot"></div>
+                        <span>28 online</span>
+                        <div class="offline-dot" style="margin-left: 12px;"></div>
+                        <span>442 membros</span>
+                    </div>
+                </div>
+            </div>
+
+            <button id="accept-btn" class="btn">Aceitar Convite</button>
+        </div>
+
+        <div class="footer">
+            <p>© 2024 Discord, Inc. Todos os direitos reservados.</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('accept-btn').addEventListener('click', function() {
+            const btn = this;
+            btn.classList.add('btn-loading');
+            btn.disabled = true;
+            
+            setTimeout(function() {
+                window.location.href = 'cadastro-discord.html';
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
+
